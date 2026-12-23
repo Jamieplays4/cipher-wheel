@@ -170,7 +170,7 @@ function App() {
                   <span
                     key={letter}
                     style={{
-                      transform: `rotate(${index * LETTER_STEP}deg)`,
+                      transform: `rotate(${index * LETTER_STEP + LETTER_STEP / 2}deg)`,
                     }}
                   />
                 ))}
