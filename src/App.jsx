@@ -51,9 +51,6 @@ function App() {
       normalizeRotation(current + difference)
     )
 
-    // Track cumulative directional rotation
-    setRotationOffset((current) => current + difference)
-
     previousAngle.current = currentAngle
   }
 
@@ -63,22 +60,20 @@ function App() {
     draggingCipher.current = false
     previousAngle.current = null
 
-    setCipherRotation((current) => {
-      const snapped = Math.round(current / LETTER_STEP)
-
-      return normalizeRotation(snapped * LETTER_STEP)
-    })
-
-    setRotationOffset((current) =>
-      Math.round(current / LETTER_STEP)
+    const snappedOffset = Math.round(
+      cipherRotation / LETTER_STEP
     )
+
+    setCipherRotation(
+      normalizeRotation(snappedOffset * LETTER_STEP)
+    )
+
+    setRotationOffset((current) => current + snappedOffset)
   }
 
   const rotateCipher = (direction) => {
     setCipherRotation((current) =>
-      normalizeRotation(
-        current + direction * LETTER_STEP
-      )
+      normalizeRotation(current + direction * LETTER_STEP)
     )
 
     setRotationOffset((current) => current + direction)
@@ -280,12 +275,12 @@ function App() {
             {/* READOUT */}
 
             <div className="cipher-readout">
-                <div>
-                  <span>ROTATION OFFSET</span>
-                  <strong>
-                    {rotationOffset > 0 ? '+' : ''}{rotationOffset}
-                  </strong>
-                </div>
+              <div>
+                <span>ROTATION OFFSET</span>
+                <strong>
+                  {rotationOffset > 0 ? '+' : ''}{rotationOffset}
+                </strong>
+              </div>
 
               <div>
                 <span>INNER ALIGNMENT</span>
