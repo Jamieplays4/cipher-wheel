@@ -7,6 +7,7 @@ const LETTER_STEP = 360 / 26
 
 function App() {
   const [cipherRotation, setCipherRotation] = useState(0)
+  const [rotationOffset, setRotationOffset] = useState(0)
 
   const draggingCipher = useRef(false)
   const previousAngle = useRef(null)
@@ -50,6 +51,9 @@ function App() {
       normalizeRotation(current + difference)
     )
 
+    // Track cumulative directional rotation
+    setRotationOffset((current) => current + difference)
+
     previousAngle.current = currentAngle
   }
 
@@ -59,23 +63,31 @@ function App() {
     draggingCipher.current = false
     previousAngle.current = null
 
-    setCipherRotation((current) =>
-      normalizeRotation(
-        Math.round(current / LETTER_STEP) * LETTER_STEP
-      )
+    setCipherRotation((current) => {
+      const snapped = Math.round(current / LETTER_STEP)
+
+      return normalizeRotation(snapped * LETTER_STEP)
+    })
+
+    setRotationOffset((current) =>
+      Math.round(current / LETTER_STEP)
     )
   }
 
   const rotateCipher = (direction) => {
     setCipherRotation((current) =>
       normalizeRotation(
-        Math.round(current / LETTER_STEP) * LETTER_STEP +
-        direction * LETTER_STEP
+        current + direction * LETTER_STEP
       )
     )
+
+    setRotationOffset((current) => current + direction)
   }
 
-  const resetCipher = () => setCipherRotation(0)
+  const resetCipher = () => {
+    setCipherRotation(0)
+    setRotationOffset(0)
+  }
 
   return (
     <div className="site">
@@ -268,13 +280,12 @@ function App() {
             {/* READOUT */}
 
             <div className="cipher-readout">
-
-              <div>
-                <span>ROTATION OFFSET</span>
-                <strong>
-                  {String(getCipherOffset()).padStart(2, '0')}
-                </strong>
-              </div>
+                <div>
+                  <span>ROTATION OFFSET</span>
+                  <strong>
+                    {rotationOffset > 0 ? '+' : ''}{rotationOffset}
+                  </strong>
+                </div>
 
               <div>
                 <span>INNER ALIGNMENT</span>
