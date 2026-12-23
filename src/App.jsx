@@ -11,6 +11,8 @@ function App() {
 
   const draggingCipher = useRef(false)
   const previousAngle = useRef(null)
+  const dragStartRotation = useRef(0)
+  const latestRotation = useRef(0)
 
   const normalizeRotation = (rotation) =>
     ((rotation % 360) + 360) % 360
@@ -67,28 +69,15 @@ function App() {
     const snappedRotation =
       Math.round(latestRotation.current / LETTER_STEP) * LETTER_STEP
 
-    const movement =
-      Math.round(
-        (snappedRotation - dragStartRotation.current) / LETTER_STEP
-      )
+    const movement = Math.round(
+      (snappedRotation - dragStartRotation.current) / LETTER_STEP
+    )
 
     latestRotation.current = snappedRotation
 
-    setCipherRotation(
-      normalizeRotation(snappedRotation)
-    )
+    setCipherRotation(normalizeRotation(snappedRotation))
 
     setRotationOffset((current) => current - movement)
-  }
-
-  const rotateCipher = (direction) => {
-    latestRotation.current += direction * LETTER_STEP
-
-    setCipherRotation(
-      normalizeRotation(latestRotation.current)
-    )
-
-    setRotationOffset((current) => current - direction)
   }
 
   const resetCipher = () => {
