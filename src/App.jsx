@@ -163,6 +163,19 @@ function App() {
 
             <div className="cipher-disk">
 
+              {/* RADIAL DIVIDERS */}
+
+              <div className="cipher-dividers">
+                {alphabet.map((letter, index) => (
+                  <span
+                    key={letter}
+                    style={{
+                      transform: `rotate(${index * LETTER_STEP}deg)`,
+                    }}
+                  />
+                ))}
+              </div>
+
               <div className="cipher-indicator"></div>
 
               {/* OUTER ALPHABET */}

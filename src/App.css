@@ -909,3 +909,32 @@ a:focus-visible,
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ========================================
+   CIPHER RADIAL DIVIDERS
+======================================== */
+
+.cipher-dividers {
+  position: absolute;
+  inset: 0;
+
+  z-index: 1;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.cipher-dividers span {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 1px;
+  height: 50%;
+
+  transform-origin: top center;
+
+  background: rgba(89, 114, 157, 0.3);
+}
