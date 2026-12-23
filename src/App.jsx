@@ -68,7 +68,7 @@ function App() {
       normalizeRotation(snappedOffset * LETTER_STEP)
     )
 
-    setRotationOffset((current) => current + snappedOffset)
+    setRotationOffset((current) => current - snappedOffset)
   }
 
   const rotateCipher = (direction) => {
@@ -76,7 +76,7 @@ function App() {
       normalizeRotation(current + direction * LETTER_STEP)
     )
 
-    setRotationOffset((current) => current + direction)
+    setRotationOffset((current) => current - direction)
   }
 
   const resetCipher = () => {
