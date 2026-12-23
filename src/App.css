@@ -1,184 +1,911 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
 
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap');
+
+/* ========================================
+   01 / GLOBAL
+======================================== */
+
+* {
+  box-sizing: border-box;
 }
+
+html {
+  scroll-behavior: smooth;
+  background: #090c13;
+}
+
+body {
+  margin: 0;
+  background: #090c13;
+  color: #e9edf5;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+:root {
+  --background: #090c13;
+  --surface: #111623;
+  --text-primary: #e9edf5;
+  --text-secondary: #7f8ca1;
+  --text-muted: #4e5c72;
+  --blue: #3a75d8;
+  --blue-muted: #59729d;
+  --border: rgba(233, 237, 245, 0.12);
+  --border-soft: rgba(233, 237, 245, 0.07);
+
+  --page-padding: 8vw;
+
+  --font-display: 'EB Garamond', serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+.site {
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(58, 117, 216, 0.07),
+      transparent 38%
+    );
+}
+
+/* ========================================
+   02 / HEADER
+======================================== */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  height: 64px;
+  padding: 0 var(--page-padding);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: rgba(9, 12, 19, 0.96);
+
+  border-bottom: 1px solid var(--border-soft);
+
+  backdrop-filter: blur(14px);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  color: var(--text-primary);
+  text-decoration: none;
+
+  font-family: var(--font-display);
+  font-size: 25px;
+}
+
+.header-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--border);
+}
+
+.header-label {
+  color: var(--blue-muted);
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.13em;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.header-nav a {
+  color: var(--text-secondary);
+  text-decoration: none;
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+
+  transition: color 0.2s ease;
+}
+
+.header-nav a:hover {
+  color: var(--blue);
+}
+
+/* ========================================
+   03 / HERO
+======================================== */
 
 .hero {
-  position: relative;
+  min-height: 690px;
 
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
+  padding:
+    85px
+    var(--page-padding)
+    45px;
 
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
-}
-
-#center {
   display: flex;
   flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
+  align-items: stretch;
 
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
+  border-bottom: 1px solid var(--border-soft);
 }
 
-#next-steps {
+.hero-label {
   display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
+  justify-content: space-between;
 
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
+  margin-bottom: 85px;
 
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
+  color: var(--blue-muted);
 
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
 }
 
-#docs {
-  border-right: 1px solid var(--border);
+.hero h1 {
+  margin: 0;
 
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
+  color: var(--text-primary);
+
+  font-family: var(--font-display);
+  font-size: clamp(90px, 18vw, 180px);
+  font-weight: 400;
+
+  line-height: 0.76;
+  letter-spacing: -0.055em;
 }
 
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
+.hero h1 em {
+  color: var(--blue-muted);
+  font-style: italic;
 }
 
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
+.hero-text {
+  max-width: 390px;
+
+  margin-top: 48px;
+
+  color: var(--text-secondary);
+
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.9;
 }
 
-.ticks {
-  position: relative;
+.hero-line {
   width: 100%;
+  height: 1px;
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
+  margin-top: 65px;
+
+  background: var(--border);
+}
+
+.hero-meta {
+  display: flex;
+  justify-content: space-between;
+
+  padding-top: 17px;
+
+  color: var(--text-muted);
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.hero-meta strong {
+  color: #aeb8c8;
+  font-weight: 400;
+}
+
+/* ========================================
+   04 / SECTION HEADINGS
+======================================== */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding-bottom: 17px;
+
+  border-bottom: 1px solid var(--border);
+
+  color: var(--text-muted);
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.13em;
+}
+
+/* ========================================
+   05 / CIPHER SECTION
+======================================== */
+
+.cipher-section {
+  padding:
+    85px
+    var(--page-padding)
+    100px;
+
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.cipher-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+
+  margin: 65px 0 75px;
+}
+
+.cipher-intro h2 {
+  margin: 0;
+
+  color: var(--text-primary);
+
+  font-family: var(--font-display);
+  font-size: clamp(65px, 11vw, 110px);
+  font-weight: 400;
+
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+}
+
+.cipher-intro h2 em {
+  color: var(--blue-muted);
+  font-style: italic;
+}
+
+.cipher-intro p {
+  max-width: 340px;
+
+  margin: 0;
+
+  color: var(--text-secondary);
+
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.9;
+}
+
+/* ========================================
+   06 / CIPHER EDITOR
+======================================== */
+
+.cipher-tool {
+  width: 100%;
+  max-width: 1050px;
+
+  margin: 0 auto;
+
+  padding: 45px 25px 35px;
+
+  border: 1px solid var(--border-soft);
+
+  background: rgba(255, 255, 255, 0.012);
+
+  position: relative;
+}
+
+/* ========================================
+   07 / CIPHER DISK
+======================================== */
+
+.cipher-disk {
+  width: min(100%, 390px);
+  aspect-ratio: 1;
+
+  position: relative;
+
+  margin: 0 auto 45px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(89, 114, 157, 0.35);
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(58, 117, 216, 0.055),
+      transparent 70%
+    ),
+    #0b101a;
+
+  box-shadow:
+    0 0 60px rgba(58, 117, 216, 0.045),
+    inset 0 0 40px rgba(58, 117, 216, 0.025);
+}
+
+/* OUTER RING */
+
+.cipher-ring {
+  position: absolute;
+  inset: 0;
+
+  border-radius: 50%;
+}
+
+.outer-ring {
+  pointer-events: none;
+  z-index: 1;
+}
+
+.outer-ring span {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 30px;
+  height: 30px;
+
+  margin: -15px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #7f8ca1;
+
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* INNER RING */
+
+.inner-ring {
+  z-index: 2;
+
+  width: 68%;
+  height: 68%;
+
+  top: 16%;
+  left: 16%;
+
+  border: 1px solid rgba(58, 117, 216, 0.5);
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(58, 117, 216, 0.09),
+      rgba(17, 22, 35, 0.95) 75%
+    );
+
+  cursor: grab;
+
+  touch-action: none;
+  user-select: none;
+
+  transition: box-shadow 0.2s ease;
+}
+
+.inner-ring:active {
+  cursor: grabbing;
+}
+
+.inner-ring:hover {
+  box-shadow: 0 0 25px rgba(58, 117, 216, 0.08);
+}
+
+.inner-ring span {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 25px;
+  height: 25px;
+
+  margin: -12.5px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #3a75d8;
+
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* ALIGNMENT INDICATOR */
+
+.cipher-indicator {
+  position: absolute;
+
+  top: -13px;
+  left: 50%;
+
+  width: 0;
+  height: 0;
+
+  transform: translateX(-50%);
+
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 12px solid #3a75d8;
+
+  z-index: 5;
+
+  filter: drop-shadow(0 0 5px rgba(58, 117, 216, 0.5));
+}
+
+/* CENTRE */
+
+.cipher-center {
+  position: absolute;
+
+  width: 52px;
+  height: 52px;
+
+  z-index: 4;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(58, 117, 216, 0.55);
+  border-radius: 50%;
+
+  background: #090c13;
+
+  color: var(--text-primary);
+
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+
+/* ========================================
+   08 / CIPHER READOUT
+======================================== */
+
+.cipher-readout {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.cipher-readout > div {
+  min-height: 85px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  gap: 12px;
+
+  padding: 15px 20px;
+
+  border-right: 1px solid var(--border-soft);
+}
+
+.cipher-readout > div:last-child {
+  border-right: none;
+}
+
+.cipher-readout span {
+  color: var(--text-muted);
+
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+.cipher-readout strong {
+  color: var(--blue);
+
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+/* ========================================
+   09 / CIPHER CONTROLS
+======================================== */
+
+.cipher-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 25px;
+
+  padding: 35px 0;
+}
+
+.cipher-control-button {
+  width: 46px;
+  height: 46px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(58, 117, 216, 0.6);
+  border-radius: 50%;
+
+  background: #111623;
+
+  color: var(--blue);
+
+  font-size: 25px;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.cipher-control-button:hover {
+  background: #151c2c;
+  border-color: var(--blue);
+
+  box-shadow: 0 0 15px rgba(58, 117, 216, 0.12);
+}
+
+.cipher-reset-button {
+  min-width: 165px;
+  height: 42px;
+
+  padding: 0 20px;
+
+  border: 1px solid var(--border);
+
+  background: transparent;
+
+  color: var(--text-secondary);
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.cipher-reset-button:hover {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+/* ========================================
+   10 / INSTRUCTIONS
+======================================== */
+
+.cipher-instruction {
+  padding-top: 25px;
+
+  border-top: 1px solid var(--border-soft);
+}
+
+.cipher-instruction > span {
+  color: var(--blue-muted);
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+.cipher-instruction p {
+  max-width: 600px;
+
+  margin: 15px 0 0;
+
+  color: var(--text-secondary);
+
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.9;
+}
+
+/* ========================================
+   11 / ABOUT
+======================================== */
+
+.about {
+  min-height: 400px;
+
+  padding:
+    85px
+    var(--page-padding);
+
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.about-content {
+  margin-top: 65px;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 45px;
+}
+
+.about h2 {
+  max-width: 650px;
+
+  margin: 0;
+
+  color: var(--text-primary);
+
+  font-family: var(--font-display);
+  font-size: clamp(48px, 9vw, 85px);
+  font-weight: 400;
+
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.about-content p {
+  max-width: 340px;
+
+  margin: 0;
+
+  color: var(--text-secondary);
+
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.9;
+}
+
+/* ========================================
+   12 / FOOTER
+======================================== */
+
+footer {
+  min-height: 85px;
+
+  padding: 25px var(--page-padding);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  color: var(--text-muted);
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.13em;
+}
+
+/* ========================================
+   13 / RESPONSIVE
+======================================== */
+
+@media (min-width: 900px) {
+  :root {
+    --page-padding: 8vw;
   }
 
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
+  .hero {
+    min-height: 750px;
   }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
+}
+
+@media (max-width: 700px) {
+
+  :root {
+    --page-padding: 6vw;
+  }
+
+  .header {
+    height: 58px;
+  }
+
+  .header-label {
+    font-size: 8px;
+  }
+
+  .header-nav {
+    gap: 15px;
+  }
+
+  .header-nav a {
+    font-size: 9px;
+  }
+
+  .hero {
+    min-height: 590px;
+    padding-top: 65px;
+  }
+
+  .hero-label {
+    margin-bottom: 70px;
+    font-size: 8px;
+  }
+
+  .hero h1 {
+    font-size: clamp(75px, 18vw, 115px);
+  }
+
+  .hero-text {
+    margin-top: 35px;
+    font-size: 14px;
+  }
+
+  .cipher-section {
+    padding-top: 65px;
+    padding-bottom: 70px;
+  }
+
+  .cipher-intro {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 30px;
+
+    margin: 50px 0;
+  }
+
+  .cipher-intro h2 {
+    font-size: clamp(65px, 15vw, 95px);
+  }
+
+  .cipher-intro p {
+    font-size: 13px;
+  }
+
+  .cipher-tool {
+    padding: 35px 14px 25px;
+  }
+
+  .cipher-disk {
+    width: min(100%, 330px);
+  }
+
+  .outer-ring span {
+    font-size: 10px;
+  }
+
+  .inner-ring span {
+    font-size: 9px;
+  }
+
+  .cipher-readout > div {
+    min-height: 75px;
+    padding: 12px 8px;
+  }
+
+  .cipher-readout span {
+    font-size: 7px;
+    letter-spacing: 0.06em;
+  }
+
+  .cipher-readout strong {
+    font-size: 13px;
+  }
+
+  .cipher-controls {
+    gap: 12px;
+  }
+
+  .cipher-control-button {
+    width: 42px;
+    height: 42px;
+  }
+
+  .cipher-reset-button {
+    min-width: 135px;
+    padding: 0 12px;
+    font-size: 9px;
+  }
+
+  .cipher-instruction p {
+    font-size: 12px;
+  }
+
+  .about {
+    padding-top: 65px;
+    padding-bottom: 65px;
+  }
+
+  .about-content {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 30px;
+
+    margin-top: 50px;
+  }
+
+  .about h2 {
+    font-size: clamp(48px, 12vw, 75px);
+  }
+
+  .about-content p {
+    font-size: 13px;
+  }
+
+  footer {
+    font-size: 8px;
+  }
+}
+
+/* ========================================
+   14 / SMALL MOBILE
+======================================== */
+
+@media (max-width: 380px) {
+
+  .header-left {
+    gap: 9px;
+  }
+
+  .header-nav {
+    gap: 10px;
+  }
+
+  .header-nav a {
+    font-size: 8px;
+  }
+
+  .cipher-disk {
+    width: 100%;
+  }
+
+  .cipher-tool {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .cipher-readout span {
+    font-size: 6px;
+  }
+
+  .cipher-controls {
+    gap: 8px;
+  }
+
+  .cipher-reset-button {
+    min-width: 120px;
+  }
+}
+
+/* ========================================
+   15 / ACCESSIBILITY
+======================================== */
+
+button:focus-visible,
+a:focus-visible,
+.inner-ring:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
