@@ -30,9 +30,11 @@ function App() {
   const startCipherDrag = (event) => {
     if (event.button !== undefined && event.button !== 0) return
 
-    event.preventDefault()
     draggingCipher.current = true
+
     previousAngle.current = getPointerAngle(event)
+
+    dragStartRotation.current = latestRotation.current
 
     event.currentTarget.setPointerCapture(event.pointerId)
   }
@@ -47,8 +49,10 @@ function App() {
     if (difference > 180) difference -= 360
     if (difference < -180) difference += 360
 
-    setCipherRotation((current) =>
-      normalizeRotation(current + difference)
+    latestRotation.current += difference
+
+    setCipherRotation(
+      normalizeRotation(latestRotation.current)
     )
 
     previousAngle.current = currentAngle
@@ -60,26 +64,37 @@ function App() {
     draggingCipher.current = false
     previousAngle.current = null
 
-    const snappedOffset = Math.round(
-      cipherRotation / LETTER_STEP
-    )
+    const snappedRotation =
+      Math.round(latestRotation.current / LETTER_STEP) * LETTER_STEP
+
+    const movement =
+      Math.round(
+        (snappedRotation - dragStartRotation.current) / LETTER_STEP
+      )
+
+    latestRotation.current = snappedRotation
 
     setCipherRotation(
-      normalizeRotation(snappedOffset * LETTER_STEP)
+      normalizeRotation(snappedRotation)
     )
 
-    setRotationOffset((current) => current - snappedOffset)
+    setRotationOffset((current) => current - movement)
   }
 
   const rotateCipher = (direction) => {
-    setCipherRotation((current) =>
-      normalizeRotation(current + direction * LETTER_STEP)
+    latestRotation.current += direction * LETTER_STEP
+
+    setCipherRotation(
+      normalizeRotation(latestRotation.current)
     )
 
     setRotationOffset((current) => current - direction)
   }
 
   const resetCipher = () => {
+    latestRotation.current = 0
+    dragStartRotation.current = 0
+
     setCipherRotation(0)
     setRotationOffset(0)
   }
